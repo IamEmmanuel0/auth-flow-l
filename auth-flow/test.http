@@ -1,0 +1,69 @@
+GET http://127.0.0.1:7000
+
+###
+GET http://127.0.0.1:7000/json
+
+### Sign up user
+POST http://127.0.0.1:7000/auth/sign-up
+Content-Type: application/json
+
+{
+  "email": "dev@empire-reports.com",
+  "name": "Emmanuel Dev",
+  "age": 20,
+  "field": "Backend",
+  "password": "12345678"
+}
+
+### Sign up user
+POST http://127.0.0.1:7000/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "hello@email.com",
+  "password": "12345678"
+}
+
+### forgot-password
+POST http://127.0.0.1:7000/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "dev@empire-reports.com"
+}
+
+### reset-password
+POST http://127.0.0.1:7000/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJoZWxsb0BlbWFpbC5jb20iLCJpYXQiOjE3NzE0MDc0NzcsImV4cCI6MTc3MTQwODM3N30.FSBIBITgFdUliBd8ntEW591KJpZ5_O_-2z6EGB7qmZU",
+  "password": "anything"
+}
+
+### get profile
+GET http://127.0.0.1:7000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJoZWxsb0BlbWFpbC5jb20iLCJpYXQiOjE3NzE4MzgzMzAsImV4cCI6MTc3MjQ0MzEzMH0.Ss2PTMEfmsSfcAtHW8LLqjP9hO9K0hmVzKckYG4bG_U
+
+
+### Update profile
+PUT http://127.0.0.1:7000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJoZWxsb0BlbWFpbC5jb20iLCJpYXQiOjE3NzE4MzgzMzAsImV4cCI6MTc3MjQ0MzEzMH0.Ss2PTMEfmsSfcAtHW8LLqjP9hO9K0hmVzKckYG4bG_U
+Content-Type: application/json
+
+{
+  "name": "Dev John",
+  "age": 20,
+  "field": "Backend"
+}
+
+
+### change password
+PATCH http://127.0.0.1:7000/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJoZWxsb0BlbWFpbC5jb20iLCJpYXQiOjE3NzIwMDgyMzQsImV4cCI6MTc3MjYxMzAzNH0.yQLhF55Q-cTfniA3XY_W56Xeohp4YuwxXxvSDSz_qN4
+Content-Type: application/json
+
+{
+  "oldPassword": "anything",
+   "newPassword": "12345678"
+}
